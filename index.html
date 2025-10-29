@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Exam Reminder </title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+  /* 🌑 Basic setup */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #000 0%, #0a0000 100%);
+    color: #ff4444;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.6em, 5vw, 2.4em);
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    animation: flicker 2s infinite;
+    z-index: 2;
+  }
+
+  #subject {
+    font-size: clamp(1.2em, 4vw, 1.6em);
+    color: #ff6666;
+    margin-top: 10px;
+    text-shadow: 0 0 10px #ff0000;
+    z-index: 2;
+  }
+
+  #message {
+    font-size: clamp(1em, 3.5vw, 1.2em);
+    color: #ffaaaa;
+    margin-top: 10px;
+    z-index: 2;
+  }
+
+  .fun-message {
+    font-size: clamp(0.9em, 3vw, 1.1em);
+    color: #ffdddd;
+    border-top: 1px solid #660000;
+    padding-top: 15px;
+    margin-top: 20px;
+    line-height: 1.5;
+    z-index: 2;
+    width: 90%;
+    max-width: 500px;
+  }
+
+  /* 💫 Floating hearts (blood drops) */
+  .heart {
+    position: absolute;
+    bottom: -10px;
+    color: #ff0000;
+    font-size: 1.2em;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(1);}
+    50% {opacity: 0.8;}
+    100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+  }
+
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {opacity: 1;}
+    20%, 24%, 55% {opacity: 0.4;}
+  }
+
+  .glitch {
+    position: relative;
+    animation: glitch 3s infinite;
+  }
+
+  @keyframes glitch {
+    0% { text-shadow: 2px 2px #ff0000, -2px -2px #000; }
+    25% { text-shadow: -2px 0 #ff3333, 2px 2px #000; }
+    50% { text-shadow: 2px -2px #ff6666, -2px 2px #000; }
+    75% { text-shadow: -2px -2px #ff9999, 2px 0 #000; }
+    100% { text-shadow: 0 0 10px #ff0000; }
+  }
+
+  /* 🩸 Background smoke */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 480px) {
+    .fun-message {
+      padding: 10px;
+      font-size: 0.9em;
+    }
+  }
+</style>
+</head>
+
+<body>
+<canvas id="smoke"></canvas>
+
+<h1 class="glitch">ALL THE BESTT!!!, DEEEPS 💖</h1>
+<h2 id="subject">Loading...</h2>
+<p id="message"></p>
+
+<div class="fun-message">
+  All the best deeeps 💫<br>
+  Fod ke aa exam saare <br>
+  You know na, tere se academically mai 2 saal bada hun 😎 to like totally more experience thoda experience ka use kar aur imp questions hai mere paas<br>
+  
+  Sunegi to nahi tu lekin still paani rakhna sath mai exam ke waqt<br>
+  Again All the best tu alpha hai to tujhe hi apna ghar sambhalna hai hehehheheh<br>
+  Agar maarne ka maann kare to heres the chaku --- 🔪<br>
+  I Love you pandaaa🐼 <br>
+
+</div>
+
+<div id="hearts"></div>
+
+<script>
+  // 🎃 Exam schedule
+  const examSchedule = {
+    "2025-10-30": "Discreett",
+    "2025-11-31": "umm mai bhul gaya",
+    "2025-11-03": "ummm heheh mai ye baadme update kardunga",
+    "2025-11-04": "??",
+    "2025-11-05": "umm bata ti nhi hai exam",
+    "2025-11-06": "mai kyu batau ke answer wala exam",
+    "2025-11-07": "lasttt exammm",
+  };
+
+  const today = new Date().toLocaleDateString("en-CA");
+  const subjectElem = document.getElementById("subject");
+  const messageElem = document.getElementById("message");
+
+  if (examSchedule[today]) {
+    const subject = examSchedule[today];
+    subjectElem.innerText = `Aaj ka exam hai(kbc ka background music in the bg): ${subject}`;
+    messageElem.innerText = `Fod ke aa ${subject}`;
+  } else {
+    subjectElem.innerText = `Ajj Chutiii 🎉`;
+    messageElem.innerText = "Mast so aram se... alsoo ajj moviee????👀";
+  }
+
+  // ❤️ Floating hearts (blood drops)
+  const heartsContainer = document.getElementById("hearts");
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = `${Math.random() * 100}%`;
+    heart.style.animationDelay = `${Math.random() * 6}s`;
+    heart.style.fontSize = `${Math.random() * 1.5 + 0.8}em`;
+    heartsContainer.appendChild(heart);
+  }
+
+  // 💨 Blood smoke effect
+  const canvas = document.getElementById("smoke");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      d: Math.random() * 1,
+    });
+  }
+
+  let angle = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(255,0,0,0.1)";
+    ctx.beginPath();
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      ctx.moveTo(p.x, p.y);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+    }
+    ctx.fill();
+    move();
+  }
+
+  function move() {
+    angle += 0.002;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.y += Math.cos(angle + p.d) + 1 + p.r / 2;
+      p.x += Math.sin(angle) * 2;
+      if (p.y > canvas.height) {
+        particles[i] = { x: Math.random() * canvas.width, y: 0, r: p.r, d: p.d };
+      }
+    }
+  }
+  setInterval(draw, 25);
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+</body>
+</html>
