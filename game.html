@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deeeps why chakuu 🔪</title>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #000 0%, #180000 100%);
+    font-family: 'Share Tech Mono', monospace;
+    height: 100vh;
+    color: #ff3333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    font-size: clamp(1.5em, 4vw, 2.5em);
+    text-align: center;
+    margin-bottom: 10px;
+    animation: flicker 2s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.4; }
+  }
+
+  #boy {
+    position: absolute;
+    width: 100px;
+    transition: top 0.4s ease, left 0.4s ease;
+  }
+
+  #dialogue {
+    position: absolute;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid #ff0000;
+    border-radius: 10px;
+    color: #ff9999;
+    font-size: 14px;
+    padding: 6px 10px;
+    white-space: nowrap;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 0 10px #ff0000;
+  }
+
+  #knife {
+    position: absolute;
+    font-size: 40px;
+    transition: transform 0.1s linear;
+    pointer-events: none;
+  }
+
+  #backButton {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    border: 1px solid #ff0000;
+    color: #ff9999;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-shadow: 0 0 10px #ff0000;
+    transition: 0.3s;
+  }
+
+  #backButton:hover {
+    background: rgba(255, 0, 0, 0.2);
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+
+<button id="backButton" onclick="window.location.href='index.html'">⬅ Back</button>
+
+<img id="boy" src="boy.png" alt="boy">
+<div id="dialogue">Deeeps domestic violence only 😢</div>
+<div id="knife">🔪</div>
+
+<script>
+  const boy = document.getElementById("boy");
+  const dialogue = document.getElementById("dialogue");
+  const knife = document.getElementById("knife");
+
+  // Move the boy randomly
+  function moveBoy() {
+    const maxX = window.innerWidth - boy.offsetWidth;
+    const maxY = window.innerHeight - boy.offsetHeight;
+    boy.style.left = Math.random() * maxX + "px";
+    boy.style.top = Math.random() * maxY + "px";
+  }
+
+  moveBoy();
+  setInterval(moveBoy, 2000);
+
+  // Throw the knife toward the cursor
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "backButton") return;
+
+    const knifeX = window.innerWidth / 2;
+    const knifeY = window.innerHeight;
+    const targetX = e.clientX;
+    const targetY = e.clientY;
+
+    knife.style.left = knifeX + "px";
+    knife.style.top = knifeY + "px";
+
+    const dx = targetX - knifeX;
+    const dy = targetY - knifeY;
+    const angle = Math.atan2(dy, dx);
+
+    knife.style.transform = `rotate(${angle}rad)`;
+
+    knife.animate([
+      { transform: `translate(0, 0) rotate(${angle}rad)` },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${angle}rad)` }
+    ], {
+      duration: 800,
+      easing: "linear"
+    });
+
+    setTimeout(() => {
+      moveBoy();
+      showDialogue();
+    }, 500);
+  });
+
+  // Touch for mobile
+  document.addEventListener("touchstart", (e) => {
+    const touch = e.touches[0];
+    const knifeX = window.innerWidth / 2;
+    const knifeY = window.innerHeight;
+    const targetX = touch.clientX;
+    const targetY = touch.clientY;
+
+    knife.style.left = knifeX + "px";
+    knife.style.top = knifeY + "px";
+
+    const dx = targetX - knifeX;
+    const dy = targetY - knifeY;
+    const angle = Math.atan2(dy, dx);
+
+    knife.animate([
+      { transform: `translate(0, 0) rotate(${angle}rad)` },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${angle}rad)` }
+    ], {
+      duration: 800,
+      easing: "linear"
+    });
+
+    setTimeout(() => {
+      moveBoy();
+      showDialogue();
+    }, 500);
+  });
+
+  // Show dialogue
+  function showDialogue() {
+    dialogue.style.opacity = 1;
+    setTimeout(() => (dialogue.style.opacity = 0), 1000);
+  }
+
+  // Keep dialogue box following the boy
+  function updateDialoguePosition() {
+    const boyRect = boy.getBoundingClientRect();
+    dialogue.style.left = boyRect.left + boyRect.width / 2 + "px";
+    dialogue.style.top = boyRect.top - 30 + "px";
+    requestAnimationFrame(updateDialoguePosition);
+  }
+  updateDialoguePosition();
+</script>
+
+</body>
+</html>
